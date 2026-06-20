@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modas Fantasi – Ropa Deportiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+:root{
+  --gold:#C9A84C;
+  --gold-light:#F0D080;
+  --gold-dim:rgba(201,168,76,.15);
+  --bg:#06060A;
+  --bg2:#0C0C12;
+  --bg3:#111118;
+  --line:#C9A84C22;
+  --text:#F0EDE8;
+  --muted:#7A7870;
+  --display:'Bebas Neue',serif;
+  --body:'DM Sans',sans-serif;
+  --serif:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;font-size:15px}
+
+/* ── UTILITIES ── */
+.gold{color:var(--gold)}
+.pill{border-radius:999px}
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ── HEADER ── */
+header{background:rgba(6,6,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 32px;position:sticky;top:0;z-index:300;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo-group{display:flex;flex-direction:column;gap:2px}
+.logo-name{font-family:var(--display);font-size:36px;letter-spacing:7px;background:linear-gradient(100deg,var(--gold) 0%,var(--gold-light) 45%,var(--gold) 75%);background-size:220% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}
+.logo-tag{font-family:var(--body);font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;font-weight:500}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:220%}}
+.nav-right{display:flex;align-items:center;gap:14px}
+.soc{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:16px;text-decoration:none;transition:all .3s;animation:bob 3s ease-in-out infinite}
+.soc:nth-child(2){animation-delay:.35s}.soc:nth-child(3){animation-delay:.7s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.soc:hover{background:var(--gold);color:#000;transform:scale(1.15)!important;animation:none}
+.cart-trigger{display:flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--gold);color:var(--gold);font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:2px;padding:9px 22px;border-radius:999px;cursor:pointer;transition:all .3s;position:relative;text-transform:uppercase}
+.cart-trigger:hover{background:var(--gold);color:#000;transform:scale(1.04)}
+.badge{position:absolute;top:-8px;right:-8px;background:#C0392B;color:#fff;border-radius:50%;width:20px;height:20px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:700;animation:throb 2s ease-in-out infinite}
+@keyframes throb{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+
+/* ── TICKER ── */
+.ticker-rail{background:var(--bg2);border-bottom:1px solid var(--line);overflow:hidden;height:76px;display:flex;align-items:center}
+.ticker-belt{display:flex;animation:roll 50s linear infinite;white-space:nowrap;align-items:center}
+.t-card{display:inline-flex;align-items:center;gap:12px;padding:0 28px;height:76px;border-right:1px solid var(--line);flex-shrink:0}
+.t-img{width:46px;height:62px;object-fit:cover;border-radius:6px;filter:brightness(.9)}
+.t-label{display:flex;flex-direction:column;gap:2px}
+.t-name{font-size:11px;font-weight:600;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.t-price{font-family:var(--display);font-size:18px;color:rgba(201,168,76,.6);letter-spacing:2px}
+@keyframes roll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── HERO ── */
+.hero{padding:80px 32px 56px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(201,168,76,.07) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-family:var(--body);font-size:11px;letter-spacing:6px;color:var(--gold);text-transform:uppercase;font-weight:500;margin-bottom:18px;display:flex;align-items:center;justify-content:center;gap:12px}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';flex:1;max-width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-eyebrow::after{background:linear-gradient(270deg,transparent,var(--gold))}
+.hero-h1{font-family:var(--display);font-size:88px;letter-spacing:12px;color:var(--text);line-height:.9;margin-bottom:16px}
+.hero-h1 span{-webkit-text-fill-color:transparent;-webkit-text-stroke:1px var(--gold)}
+.hero-sub{font-family:var(--serif);font-size:22px;font-weight:400;color:var(--muted);letter-spacing:1px;font-style:italic;margin-bottom:32px}
+.hero-cta-row{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.btn-primary{background:var(--gold);color:#000;border:none;font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:3px;padding:14px 32px;border-radius:999px;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.btn-primary:hover{background:var(--gold-light);transform:scale(1.05);box-shadow:0 0 24px rgba(201,168,76,.3)}
+.btn-ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold);font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:3px;padding:13px 30px;border-radius:999px;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.btn-ghost:hover{background:var(--gold-dim);transform:scale(1.05)}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:0;margin-top:56px;border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:580px;margin-left:auto;margin-right:auto}
+.stat{flex:1;padding:22px 16px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat-n{font-family:var(--display);font-size:38px;color:var(--gold);letter-spacing:2px;line-height:1}
+.stat-l{font-size:10px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px;font-weight:500}
+
+/* ── TRUST BAND ── */
+.trust-band{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:40px 32px}
+.trust-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.trust-item{display:flex;align-items:flex-start;gap:16px;padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--bg3);transition:all .35s}
+.trust-item:hover{border-color:rgba(201,168,76,.4);transform:translateY(-3px)}
+.trust-icon{width:44px;height:44px;border-radius:50%;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:20px;flex-shrink:0}
+.trust-title{font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:.5px;color:var(--text);margin-bottom:4px}
+.trust-desc{font-size:12px;color:var(--muted);line-height:1.6}
+
+/* ── SECTION HEADER ── */
+.sec-header{padding:56px 32px 32px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.sec-eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.sec-title{font-family:var(--display);font-size:48px;letter-spacing:4px;color:var(--text);line-height:1}
+.sec-count{font-family:var(--serif);font-size:15px;color:var(--muted);font-style:italic}
+
+/* ── CATEGORY NAV ── */
+.cat-nav{padding:0 32px 28px;display:flex;gap:10px;flex-wrap:wrap}
+.cat-pill{background:transparent;border:1.5px solid var(--line);color:var(--muted);font-family:var(--body);font-size:12px;font-weight:600;letter-spacing:2px;padding:8px 20px;border-radius:999px;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.cat-pill:hover{border-color:var(--gold);color:var(--gold)}
+.cat-pill.active{background:var(--gold);color:#000;border-color:var(--gold)}
+
+/* ── GRID ── */
+.cat-section{margin-bottom:4px}
+.cat-section.hidden{display:none}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line);margin:0 32px}
+
+/* ── CARD ── */
+.card{background:var(--bg2);overflow:hidden;transition:transform .4s ease,box-shadow .4s ease;position:relative}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.5);z-index:2}
+.card-img{width:100%;aspect-ratio:3/4;overflow:hidden;position:relative;cursor:pointer}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease,filter .4s;filter:brightness(.92)}
+.card:hover .card-img img{transform:scale(1.06);filter:brightness(1)}
+.card-badge{position:absolute;top:12px;left:12px;background:var(--gold);color:#000;font-size:9px;font-weight:700;letter-spacing:2px;padding:4px 12px;border-radius:999px;text-transform:uppercase;z-index:2}
+.card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 60%);opacity:.7;transition:opacity .4s}
+.card:hover .card-overlay{opacity:.5}
+.card-hint{position:absolute;bottom:14px;right:14px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold);border-radius:999px;padding:5px 13px;font-size:10px;letter-spacing:2px;text-transform:uppercase;z-index:3;opacity:0;transform:translateY(6px);transition:all .3s}
+.card:hover .card-hint{opacity:1;transform:translateY(0)}
+.card-body{padding:18px 20px 20px;border-top:1px solid var(--line)}
+.card-cat{font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:5px;opacity:.7}
+.card-name{font-family:var(--body);font-size:15px;font-weight:700;letter-spacing:.5px;color:var(--text)}
+.card-price{font-family:var(--display);font-size:28px;color:var(--gold);letter-spacing:2px;margin-top:5px}
+.card-price sup{font-family:var(--body);font-size:12px;font-weight:600;vertical-align:super;color:rgba(201,168,76,.7);letter-spacing:1px;margin-right:1px}
+.card-actions{display:flex;gap:8px;margin-top:14px}
+.btn-sizes{flex:1;background:transparent;border:1.5px solid var(--gold);color:var(--gold);font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:2px;padding:9px 0;border-radius:999px;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.btn-sizes:hover{background:var(--gold-dim);transform:scale(1.04)}
+.btn-cart{flex:2;background:var(--gold);color:#000;border:none;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:2px;padding:9px 0;border-radius:999px;cursor:pointer;transition:all .3s;text-transform:uppercase}
+.btn-cart:hover{background:var(--gold-light);transform:scale(1.04)}
+.btn-cart:active{transform:scale(.95)}
+
+/* ── SPACER SECTION (promo band entre categorías) ── */
+.promo-band{margin:40px 32px;padding:40px 36px;background:linear-gradient(135deg,var(--bg2) 0%,var(--bg3) 100%);border:1px solid var(--line);border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;transition:border-color .4s}
+.promo-band:hover{border-color:rgba(201,168,76,.35)}
+.promo-text{}
+.promo-eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:8px}
+.promo-h{font-family:var(--display);font-size:38px;letter-spacing:4px;color:var(--text);line-height:1;margin-bottom:10px}
+.promo-p{font-family:var(--serif);font-size:16px;color:var(--muted);font-style:italic;max-width:400px;line-height:1.7}
+.promo-icons{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.promo-ic{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:24px;transition:all .35s;cursor:default}
+.promo-ic:hover{background:var(--gold-dim);border-color:var(--gold);transform:scale(1.1) rotate(-5deg)}
+
+/* ── DETAIL OVERLAY ── */
+.detail-layer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.96);z-index:600;overflow-y:auto}
+.detail-layer.open{display:block;animation:fadeIn .35s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.detail-wrap{max-width:960px;margin:0 auto;padding:40px 24px 72px}
+.back-btn{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--gold);color:var(--gold);font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:3px;padding:10px 24px;border-radius:999px;cursor:pointer;transition:all .3s;text-transform:uppercase;margin-bottom:36px}
+.back-btn:hover{background:var(--gold);color:#000;transform:scale(1.04)}
+.detail-cols{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+@media(max-width:680px){.detail-cols{grid-template-columns:1fr}}
+.detail-photo{border-radius:16px;overflow:hidden;aspect-ratio:3/4;position:relative;background:var(--bg3)}
+.detail-photo img{width:100%;height:100%;object-fit:cover}
+.model-tag{position:absolute;bottom:16px;left:16px;background:rgba(0,0,0,.7);border:1px solid rgba(201,168,76,.4);color:var(--gold);font-size:10px;letter-spacing:2px;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+.detail-info{display:flex;flex-direction:column;gap:22px}
+.d-eyebrow{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;font-weight:600;opacity:.7}
+.d-name{font-family:var(--display);font-size:52px;letter-spacing:4px;color:var(--text);line-height:.95}
+.d-price{font-family:var(--display);font-size:58px;color:var(--gold);letter-spacing:3px}
+.d-desc{font-family:var(--serif);font-size:17px;color:var(--muted);line-height:1.75;font-style:italic}
+.divider-gold{height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.specs-label{font-size:10px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;font-weight:700;margin-bottom:12px}
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.spec-tile{background:var(--bg3);border:1px solid var(--line);border-radius:12px;padding:13px 15px;transition:border-color .3s}
+.spec-tile:hover{border-color:rgba(201,168,76,.35)}
+.spec-k{font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.spec-v{font-family:var(--body);font-size:13px;font-weight:600;color:var(--text);margin-top:3px}
+.talla-row{display:flex;gap:8px;flex-wrap:wrap}
+.talla-chip{border:1.5px solid rgba(201,168,76,.3);color:var(--gold);padding:8px 16px;font-family:var(--body);font-size:13px;font-weight:700;cursor:pointer;transition:all .25s;background:transparent;border-radius:999px;letter-spacing:1px}
+.talla-chip:hover,.talla-chip.on{background:var(--gold);color:#000;border-color:var(--gold);transform:scale(1.06)}
+.meds{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.med-box{background:var(--bg3);padding:12px 8px;text-align:center}
+.med-k{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.med-v{font-family:var(--body);font-size:16px;font-weight:700;color:var(--text);margin-top:4px}
+.add-to-cart-big{width:100%;background:var(--gold);color:#000;border:none;font-family:var(--body);font-size:15px;font-weight:700;letter-spacing:3px;padding:18px;border-radius:999px;cursor:pointer;text-transform:uppercase;transition:all .35s;display:flex;align-items:center;justify-content:center;gap:10px}
+.add-to-cart-big:hover{background:var(--gold-light);transform:scale(1.03);box-shadow:0 0 24px rgba(201,168,76,.25)}
+.add-to-cart-big:active{transform:scale(.97)}
+
+/* ── SIZE QUICK MODAL ── */
+.sz-layer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:700;align-items:center;justify-content:center}
+.sz-layer.open{display:flex}
+.sz-box{background:var(--bg2);border:1px solid rgba(201,168,76,.3);border-radius:20px;width:94%;max-width:460px;padding:36px;position:relative;animation:popIn .3s cubic-bezier(.4,0,.2,1)}
+@keyframes popIn{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.sz-close{position:absolute;top:16px;right:18px;background:none;border:none;color:var(--gold);font-size:24px;cursor:pointer;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sz-close:hover{background:var(--gold);color:#000}
+.sz-cat{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase;opacity:.7}
+.sz-name{font-family:var(--display);font-size:36px;letter-spacing:3px;color:var(--text);margin:4px 0 24px;line-height:1}
+.sz-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.sz-chip{border:1.5px solid rgba(201,168,76,.3);color:var(--gold);padding:9px 17px;font-family:var(--body);font-size:14px;font-weight:700;cursor:pointer;transition:all .25s;background:transparent;border-radius:999px}
+.sz-chip:hover,.sz-chip.on{background:var(--gold);color:#000;border-color:var(--gold);transform:scale(1.07)}
+.sz-meds{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-radius:10px;overflow:hidden;margin-bottom:24px}
+.sz-med{background:var(--bg3);padding:12px 6px;text-align:center}
+.sz-mk{font-size:9px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.sz-mv{font-family:var(--body);font-size:16px;font-weight:700;color:var(--text);margin-top:4px}
+.sz-price{font-family:var(--display);font-size:44px;color:var(--gold);letter-spacing:3px;margin-bottom:16px}
+.sz-add{width:100%;background:var(--gold);color:#000;border:none;font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:3px;padding:16px;border-radius:999px;cursor:pointer;text-transform:uppercase;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:8px}
+.sz-add:hover{background:var(--gold-light);transform:scale(1.03)}
+.sz-add:active{transform:scale(.97)}
+
+/* ── CART DRAWER ── */
+.cart-drawer{position:fixed;right:0;top:0;bottom:0;width:390px;background:var(--bg2);border-left:1px solid var(--line);z-index:500;transform:translateX(100%);transition:transform .45s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{padding:26px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.cart-title{font-family:var(--display);font-size:26px;letter-spacing:5px;color:var(--gold)}
+.cart-x{background:none;border:none;color:var(--gold);font-size:22px;cursor:pointer;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transition:all .25s}
+.cart-x:hover{background:var(--gold);color:#000}
+.cart-body{flex:1;overflow-y:auto;padding:20px 28px}
+.c-empty{text-align:center;color:var(--muted);font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:64px}
+.c-item{border-bottom:1px solid var(--line);padding:18px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.c-info .c-name{font-size:14px;font-weight:700;letter-spacing:.5px;color:var(--text)}
+.c-info .c-sub{font-size:11px;color:var(--gold);margin-top:3px;letter-spacing:1px;opacity:.7}
+.c-right{display:flex;align-items:center;gap:10px}
+.c-price{font-family:var(--display);font-size:22px;color:var(--gold);letter-spacing:1px}
+.c-del{background:none;border:none;color:var(--muted);font-size:18px;cursor:pointer;border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.c-del:hover{background:rgba(192,57,43,.2);color:#e74c3c}
+.cart-foot{padding:24px 28px;border-top:1px solid var(--line)}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.total-label{font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase}
+.total-val{font-family:var(--display);font-size:38px;color:var(--gold);letter-spacing:2px}
+.pay-btn{width:100%;background:var(--gold);color:#000;border:none;font-family:var(--body);font-size:14px;font-weight:700;letter-spacing:3px;padding:17px;border-radius:999px;cursor:pointer;text-transform:uppercase;transition:all .35s;display:flex;align-items:center;justify-content:center;gap:10px}
+.pay-btn:hover{background:var(--gold-light);transform:scale(1.03);box-shadow:0 0 20px rgba(201,168,76,.25)}
+
+/* ── PAYMENT MODAL ── */
+.pay-layer{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:800;align-items:center;justify-content:center}
+.pay-layer.open{display:flex}
+.pay-card{background:var(--bg2);border:1px solid rgba(201,168,76,.3);border-radius:24px;width:94%;max-width:500px;padding:40px;position:relative;animation:popIn .35s cubic-bezier(.4,0,.2,1);max-height:90vh;overflow-y:auto}
+.pay-head{font-family:var(--display);font-size:34px;letter-spacing:5px;color:var(--gold);margin-bottom:8px}
+.pay-sub{font-family:var(--serif);font-size:15px;color:var(--muted);font-style:italic;margin-bottom:28px}
+.pay-x{position:absolute;top:18px;right:20px;background:none;border:none;color:var(--gold);font-size:22px;cursor:pointer;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pay-x:hover{background:var(--gold);color:#000}
+.brand-row{display:flex;gap:10px;margin-bottom:28px;flex-wrap:wrap}
+.brand{border:1px solid rgba(201,168,76,.3);border-radius:999px;padding:6px 16px;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gold);text-transform:uppercase;transition:all .25s}
+.brand:hover{background:var(--gold-dim);border-color:var(--gold)}
+.f-group{margin-bottom:20px}
+.f-label{font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:8px}
+.f-input{width:100%;background:var(--bg3);border:1.5px solid #222;color:var(--text);font-family:var(--body);font-size:16px;font-weight:500;padding:14px 18px;border-radius:999px;outline:none;transition:all .35s;letter-spacing:.5px}
+.f-input::placeholder{color:#333;letter-spacing:0}
+.f-input:focus{border-color:var(--gold);background:#0f0e00;box-shadow:0 0 0 4px rgba(201,168,76,.1);transform:scale(1.01)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pay-total-disp{font-family:var(--display);font-size:36px;color:var(--gold);letter-spacing:3px;margin:4px 0 24px;display:flex;align-items:baseline;gap:12px}
+.pay-total-disp span{font-family:var(--body);font-size:12px;color:var(--muted);letter-spacing:3px;font-weight:500}
+.confirm-btn{width:100%;background:var(--gold);color:#000;border:none;font-family:var(--body);font-size:15px;font-weight:700;letter-spacing:3px;padding:18px;border-radius:999px;cursor:pointer;text-transform:uppercase;transition:all .35s;display:flex;align-items:center;justify-content:center;gap:10px}
+.confirm-btn:hover{background:var(--gold-light);transform:scale(1.04);box-shadow:0 0 28px rgba(201,168,76,.3)}
+.confirm-btn:active{transform:scale(.97)}
+.secure-tag{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;text-align:center;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* SUCCESS */
+.success-wrap{display:none;text-align:center;padding:48px 20px}
+.success-wrap.on{display:block}
+.s-circle{width:80px;height:80px;border-radius:50%;background:var(--gold-dim);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:36px;color:var(--gold);animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
+.s-title{font-family:var(--display);font-size:40px;letter-spacing:5px;color:var(--gold);margin-bottom:10px}
+.s-sub{font-family:var(--serif);font-size:16px;color:var(--muted);font-style:italic}
+
+/* ── MAP ── */
+.map-section{margin:60px 32px;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.map-top{padding:24px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;background:var(--bg2)}
+.map-title{font-family:var(--display);font-size:30px;letter-spacing:5px;color:var(--gold)}
+.map-sub{font-size:12px;letter-spacing:3px;color:var(--muted);text-transform:uppercase;margin-top:4px}
+.map-frame{width:100%;height:320px;border:none;display:block;filter:grayscale(85%) contrast(1.1) brightness(.8)}
+.map-bot{padding:16px 28px;background:var(--bg3);font-size:12px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.map-bot span{display:flex;align-items:center;gap:6px;color:var(--gold)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:40px 32px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;letter-spacing:4px;text-transform:uppercase}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(18px);background:var(--bg2);border:1px solid rgba(201,168,76,.4);color:var(--gold);padding:13px 28px;font-size:13px;font-weight:600;letter-spacing:2px;z-index:900;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;border-radius:999px}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:600px){
+  .hero-h1{font-size:52px;letter-spacing:6px}
+  .prod-grid{margin:0 16px}
+  .cat-nav{padding:0 16px 20px}
+  .sec-header{padding:40px 16px 20px}
+  .trust-band{padding:28px 16px}
+  .promo-band{margin:28px 16px}
+  .map-section{margin:40px 16px}
+  header{padding:0 16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <div class="logo-group">
+    <div class="logo-name">MODAS FANTASI</div>
+    <div class="logo-tag">Ropa Deportiva · Escárcega, Campeche</div>
+  </div>
+  <div class="nav-right">
+    <a class="soc" href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="ti ti-brand-facebook"></i></a>
+    <a class="soc" href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="ti ti-brand-instagram"></i></a>
+    <a class="soc" href="https://wa.me/521XXXXXXXXXX" target="_blank" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp"></i></a>
+    <button class="cart-trigger" onclick="openCart()">
+      <i class="ti ti-shopping-bag"></i> Carrito
+      <span class="badge" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════ TICKER ═══════════════ -->
+<div class="ticker-rail"><div class="ticker-belt" id="ticker"></div></div>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero fade-in">
+  <div class="hero-eyebrow">Nueva Colección 2025</div>
+  <h1 class="hero-h1">VISTE<br><span>DIFERENTE</span></h1>
+  <p class="hero-sub">Ropa deportiva pensada para quienes no se conforman con lo ordinario</p>
+  <div class="hero-cta-row">
+    <button class="btn-primary" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">
+      <i class="ti ti-shirt" style="margin-right:6px"></i>Ver colección
+    </button>
+    <button class="btn-ghost" onclick="document.getElementById('mapa').scrollIntoView({behavior:'smooth'})">
+      <i class="ti ti-map-pin" style="margin-right:6px"></i>Encuéntranos
+    </button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-n">8+</div><div class="stat-l">Años en el mercado</div></div>
+    <div class="stat"><div class="stat-n">25</div><div class="stat-l">Modelos disponibles</div></div>
+    <div class="stat"><div class="stat-n">4.9★</div><div class="stat-l">Calificación clientes</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Calidad garantizada</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════ TRUST BAND ═══════════════ -->
+<section class="trust-band fade-in">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <div class="trust-icon"><i class="ti ti-shield-check"></i></div>
+      <div><div class="trust-title">Garantía total</div><div class="trust-desc">Si no te convence, te regresamos tu dinero. Así de seguros estamos de nuestra calidad.</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><i class="ti ti-truck-delivery"></i></div>
+      <div><div class="trust-title">Envío a México</div><div class="trust-desc">Mandamos a todo el país. También puedes recoger en tienda en Escárcega, Campeche.</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><i class="ti ti-star"></i></div>
+      <div><div class="trust-title">8 años de confianza</div><div class="trust-desc">Desde 2017 vistiendo a deportistas y familias de la región con estilo y calidad real.</div></div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-icon"><i class="ti ti-headset"></i></div>
+      <div><div class="trust-title">Asesoría de talla</div><div class="trust-desc">¿No sabes qué talla pedir? Escríbenos por WhatsApp y te orientamos de inmediato.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CATÁLOGO ═══════════════ -->
+<div id="catalogo">
+
+  <!-- NAV DE CATEGORÍAS -->
+  <div class="sec-header fade-in">
+    <div>
+      <div class="sec-eyebrow">Colección completa</div>
+      <div class="sec-title">CATÁLOGO</div>
+    </div>
+    <div class="sec-count">25 prendas · 6 categorías</div>
+  </div>
+
+  <div class="cat-nav fade-in" id="catNav">
+    <button class="cat-pill active" onclick="filterCat('all',this)"><i class="ti ti-layout-grid" style="margin-right:6px"></i>Todo</button>
+    <button class="cat-pill" onclick="filterCat('playeras',this)"><i class="ti ti-shirt" style="margin-right:6px"></i>Playeras</button>
+    <button class="cat-pill" onclick="filterCat('shorts',this)"><i class="ti ti-wash" style="margin-right:6px"></i>Shorts</button>
+    <button class="cat-pill" onclick="filterCat('pants',this)"><i class="ti ti-adjustments-horizontal" style="margin-right:6px"></i>Pants</button>
+    <button class="cat-pill" onclick="filterCat('gym',this)"><i class="ti ti-barbell" style="margin-right:6px"></i>Gym & Tops</button>
+    <button class="cat-pill" onclick="filterCat('sudaderas',this)"><i class="ti ti-wind" style="margin-right:6px"></i>Sudaderas</button>
+    <button class="cat-pill" onclick="filterCat('conjuntos',this)"><i class="ti ti-box" style="margin-right:6px"></i>Conjuntos</button>
+  </div>
+
+  <!-- SECCIÓN: PLAYERAS -->
+  <div class="cat-section" id="sec-playeras">
+    <div class="sec-header fade-in" style="padding-top:12px;padding-bottom:16px">
+      <div><div class="sec-eyebrow">Categoría</div><div class="sec-title" style="font-size:36px">PLAYERAS</div></div>
+    </div>
+    <div class="prod-grid" id="grid-playeras"></div>
+  </div>
+
+  <!-- PROMO BAND 1 -->
+  <div class="promo-band fade-in" id="promo1">
+    <div class="promo-text">
+      <div class="promo-eyebrow">Desde 2017</div>
+      <div class="promo-h">CONFIANZA QUE<br>SE NOTA</div>
+      <div class="promo-p">Más de 8 años vistiéndo a la comunidad de Escárcega y toda la región con ropa deportiva de alta calidad. Cada prenda es seleccionada con cuidado para que dure y se vea bien.</div>
+    </div>
+    <div class="promo-icons">
+      <div class="promo-ic"><i class="ti ti-heart"></i></div>
+      <div class="promo-ic"><i class="ti ti-star"></i></div>
+      <div class="promo-ic"><i class="ti ti-certificate"></i></div>
+      <div class="promo-ic"><i class="ti ti-users"></i></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: SHORTS -->
+  <div class="cat-section" id="sec-shorts">
+    <div class="sec-header fade-in" style="padding-top:12px;padding-bottom:16px">
+      <div><div class="sec-eyebrow">Categoría</div><div class="sec-title" style="font-size:36px">SHORTS</div></div>
+    </div>
+    <div class="prod-grid" id="grid-shorts"></div>
+  </div>
+
+  <!-- PROMO BAND 2 -->
+  <div class="promo-band fade-in" id="promo2">
+    <div class="promo-text">
+      <div class="promo-eyebrow">Tallas para todos</div>
+      <div class="promo-h">DE XS A XXL,<br>SIEMPRE HAY<br>UNA PARA TI</div>
+      <div class="promo-p">Sabemos que cada cuerpo es diferente. Por eso manejamos la guía de tallas más completa del mercado, con medidas reales para que encuentres tu fit perfecto.</div>
+    </div>
+    <div class="promo-icons">
+      <div class="promo-ic"><i class="ti ti-ruler"></i></div>
+      <div class="promo-ic"><i class="ti ti-body-scan"></i></div>
+      <div class="promo-ic"><i class="ti ti-resize"></i></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: PANTS -->
+  <div class="cat-section" id="sec-pants">
+    <div class="sec-header fade-in" style="padding-top:12px;padding-bottom:16px">
+      <div><div class="sec-eyebrow">Categoría</div><div class="sec-title" style="font-size:36px">PANTS</div></div>
+    </div>
+    <div class="prod-grid" id="grid-pants"></div>
+  </div>
+
+  <!-- PROMO BAND 3 -->
+  <div class="promo-band fade-in" id="promo3">
+    <div class="promo-text">
+      <div class="promo-eyebrow">Calidad probada</div>
+      <div class="promo-h">TELAS QUE<br>RESPIRAN<br>CONTIGO</div>
+      <div class="promo-p">Trabajamos con telas técnicas: transpirables, flexibles y resistentes al lavado. Cada prenda está diseñada para acompañarte en tu rutina diaria sin perder forma ni color.</div>
+    </div>
+    <div class="promo-icons">
+      <div class="promo-ic"><i class="ti ti-wind"></i></div>
+      <div class="promo-ic"><i class="ti ti-droplet"></i></div>
+      <div class="promo-ic"><i class="ti ti-flame"></i></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: GYM & TOPS -->
+  <div class="cat-section" id="sec-gym">
+    <div class="sec-header fade-in" style="padding-top:12px;padding-bottom:16px">
+      <div><div class="sec-eyebrow">Categoría</div><div class="sec-title" style="font-size:36px">GYM & TOPS</div></div>
+    </div>
+    <div class="prod-grid" id="grid-gym"></div>
+  </div>
+
+  <!-- PROMO BAND 4 -->
+  <div class="promo-band fade-in" id="promo4">
+    <div class="promo-text">
+      <div class="promo-eyebrow">Encuéntranos</div>
+      <div class="promo-h">EN ESCÁRCEGA,<br>FRENTE A<br>TIENDA SELENA</div>
+      <div class="promo-p">Ven a vernos en persona, probar tus prendas y llevarte todo el mismo día. También tomamos pedidos por WhatsApp para quienes están fuera de la ciudad.</div>
+    </div>
+    <div class="promo-icons">
+      <div class="promo-ic"><i class="ti ti-map-pin"></i></div>
+      <div class="promo-ic"><i class="ti ti-brand-whatsapp"></i></div>
+      <div class="promo-ic"><i class="ti ti-package"></i></div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN: SUDADERAS -->
+  <div class="cat-section" id="sec-sudaderas">
+    <div class="sec-header fade-in" style="padding-top:12px;padding-bottom:16px">
+      <div><div class="sec-eyebrow">Categoría</div><div class="sec-title" style="font-size:36px">SUDADERAS</div></div>
+    </div>
+    <div class="prod-grid" id="grid-sudaderas"></div>
+  </div>
+
+  <!-- SECCIÓN: CONJUNTOS -->
+  <div class="cat-section" id="sec-conjuntos">
+    <div class="sec-header fade-in" style="padding-top:12px;padding-bottom:16px">
+      <div><div class="sec-eyebrow">Categoría</div><div class="sec-title" style="font-size:36px">CONJUNTOS</div></div>
+    </div>
+    <div class="prod-grid" id="grid-conjuntos"></div>
+  </div>
+
+</div><!-- /catalogo -->
+
+<!-- ═══════════════ MAPA ═══════════════ -->
+<div id="mapa" class="map-section fade-in">
+  <div class="map-top">
+    <div>
+      <div class="map-title">ENCUÉNTRANOS</div>
+      <div class="map-sub">Escárcega, Campeche · Frente a Tienda Selena</div>
+    </div>
+    <i class="ti ti-map-pin" style="font-size:32px;color:rgba(201,168,76,.4)"></i>
+  </div>
+  <iframe class="map-frame" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d60316.9!2d-90.7236!3d18.6074!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85f0e67e7cb2e4ad%3A0x9b3c3a4c5b6b7d8e!2sEsc%C3%A1rcega%2C%20Camp.!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx"></iframe>
+  <div class="map-bot">
+    <span><i class="ti ti-map-pin"></i>Escárcega, Campeche · Frente a Tienda Selena</span>
+    <span><i class="ti ti-clock"></i>Lun–Sáb 9am–8pm · Dom 10am–6pm</span>
+  </div>
+</div>
+
+<footer>© 2025 Modas Fantasi · Escárcega, Campeche · Todos los derechos reservados</footer>
+
+<!-- ═══════════════ DETAIL OVERLAY ═══════════════ -->
+<div class="detail-layer" id="detailLayer">
+  <div class="detail-wrap">
+    <button class="back-btn" onclick="closeDetail()"><i class="ti ti-arrow-left"></i>Volver al catálogo</button>
+    <div class="detail-cols" id="detailCols"></div>
+  </div>
+</div>
+
+<!-- SIZE QUICK MODAL -->
+<div class="sz-layer" id="szLayer" onclick="if(event.target===this)closeSz()">
+  <div class="sz-box">
+    <button class="sz-close" onclick="closeSz()">×</button>
+    <div class="sz-cat" id="szCat"></div>
+    <div class="sz-name" id="szName"></div>
+    <div class="spec-tile" style="border-radius:12px;padding:10px 14px;margin-bottom:20px">
+      <div class="sz-mk">Guía de tallas rápida</div>
+    </div>
+    <div class="sz-row" id="szRow"></div>
+    <div class="sz-meds" id="szMeds"></div>
+    <div class="sz-price" id="szPrice"></div>
+    <button class="sz-add" onclick="addFromSz()"><i class="ti ti-shopping-bag"></i>Agregar al carrito</button>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <div class="cart-title">MI CARRITO</div>
+    <button class="cart-x" onclick="closeCart()"><i class="ti ti-x"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody"><div class="c-empty">Tu carrito está vacío</div></div>
+  <div class="cart-foot">
+    <div class="total-row">
+      <div class="total-label">Total</div>
+      <div class="total-val" id="cartTotal">$0</div>
+    </div>
+    <button class="pay-btn" onclick="openPay()"><i class="ti ti-credit-card"></i>Proceder al pago</button>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="pay-layer" id="payLayer">
+  <div class="pay-card">
+    <button class="pay-x" onclick="closePay()"><i class="ti ti-x"></i></button>
+    <div id="payForm">
+      <div class="pay-head">PAGO SEGURO</div>
+      <div class="pay-sub">Ingresa los datos de tu tarjeta para finalizar tu compra</div>
+      <div class="brand-row">
+        <div class="brand">VISA</div>
+        <div class="brand">Mastercard</div>
+        <div class="brand">AMEX</div>
+        <div class="brand">OXXO Pay</div>
+      </div>
+      <div class="f-group">
+        <label class="f-label">Nombre en la tarjeta</label>
+        <input class="f-input" type="text" id="fName" placeholder="Como aparece en la tarjeta" maxlength="35">
+      </div>
+      <div class="f-group">
+        <label class="f-label">Número de tarjeta</label>
+        <input class="f-input" type="text" id="fNum" placeholder="0000  0000  0000  0000" maxlength="19" oninput="fmtCard(this)">
+      </div>
+      <div class="f-row">
+        <div class="f-group">
+          <label class="f-label">Vencimiento</label>
+          <input class="f-input" type="text" id="fExp" placeholder="MM / AA" maxlength="7" oninput="fmtExp(this)">
+        </div>
+        <div class="f-group">
+          <label class="f-label">CVV</label>
+          <input class="f-input" type="text" id="fCvv" placeholder="•••" maxlength="4">
+        </div>
+      </div>
+      <div class="pay-total-disp" id="payDisp"><span>Total a pagar</span>$0</div>
+      <button class="confirm-btn" onclick="confirmPay()">
+        <i class="ti ti-lock"></i>Confirmar pago
+      </button>
+      <div class="secure-tag">
+        <i class="ti ti-shield-check"></i>Pago cifrado con SSL · Tus datos están protegidos
+      </div>
+    </div>
+    <div class="success-wrap" id="successWrap">
+      <div class="s-circle"><i class="ti ti-check"></i></div>
+      <div class="s-title">¡LISTO!</div>
+      <div class="s-sub">Tu pago fue procesado correctamente.<br>Te contactaremos pronto para coordinar tu entrega.</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─── DATA ─── */
+const PRODUCTS = [
+  /* PLAYERAS */
+  {id:1,cat:'playeras',name:'Jersey Pro Run',badge:'NUEVO',price:199,
+    img:'https://images.unsplash.com/photo-1512054502232-10a0a035d672?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80',
+    desc:'Jersey de alto rendimiento con tecnología de secado rápido. Costuras planas para evitar rozaduras durante el entrenamiento más exigente.',
+    material:'92% Poliéster / 8% Elastano',fit:'Ajustado (Slim Fit)',cuello:'Redondo',manga:'Corta',uso:'Running · Cardio',lavado:'Hasta 40°C'},
+  {id:2,cat:'playeras',name:'Playera Dri-Tech',badge:'NUEVO',price:129,
+    img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700&q=80',
+    desc:'Playera técnica con tecnología Dri-Tech que evacua la humedad de la piel. Corte ergonómico sin restricciones de movimiento.',
+    material:'100% Poliéster funcional',fit:'Regular',cuello:'Redondo',manga:'Corta',uso:'Entrenamiento · Funcional',lavado:'Hasta 40°C'},
+  {id:3,cat:'playeras',name:'Playera Compresión',badge:'TOP',price:169,
+    img:'https://images.unsplash.com/photo-1519689680058-324335c77eba?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=700&q=80',
+    desc:'Compresión que mejora circulación y reduce fatiga muscular. Tecnología anti-olor y UV Protection 30+.',
+    material:'85% Poliamida / 15% Elastano',fit:'Compresión media',cuello:'Redondo',manga:'Larga',uso:'Training · Ciclismo',lavado:'Hasta 30°C'},
+  {id:4,cat:'playeras',name:'Camiseta Dry Fit',badge:'',price:129,
+    img:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700&q=80',
+    desc:'Camiseta técnica con tratamiento hidrofóbico. Mangas raglán para mayor amplitud de movimiento.',
+    material:'100% Microfibra de poliéster',fit:'Regular',cuello:'Redondo',manga:'Corta',uso:'Cardio · Funcional',lavado:'Hasta 40°C'},
+  {id:5,cat:'playeras',name:'Camiseta Oversize',badge:'',price:139,
+    img:'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1603217192634-61068e4d4bf9?w=700&q=80',
+    desc:'Corte oversize con caída relajada. Estampado técnico frontal en relieve. Perfecta para combinar con joggers.',
+    material:'100% Algodón peinado',fit:'Oversize',cuello:'Redondo',manga:'Corta',uso:'Casual · Streetwear',lavado:'Hasta 30°C'},
+
+  /* SHORTS */
+  {id:6,cat:'shorts',name:'Shorts Ultra Fit',badge:'TOP',price:149,
+    img:'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80',
+    desc:'Short de gym con cintura elástica ajustable y bolsillos laterales. Tejido transpirable y ligero.',
+    material:'88% Poliéster / 12% Spandex',fit:'Regular',cuello:'—',manga:'—',uso:'Gym · CrossFit',lavado:'Hasta 30°C'},
+  {id:7,cat:'shorts',name:'Short Running 2.0',badge:'',price:149,
+    img:'https://images.unsplash.com/photo-1571945141246-37b9b1f7c8b1?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80',
+    desc:'Doble capa interior que reemplaza ropa interior. Bolsillo trasero con cremallera para llaves o tarjetas.',
+    material:'90% Poliéster / 10% Elastano',fit:'Regular',cuello:'—',manga:'—',uso:'Running · Triatlón',lavado:'Hasta 40°C'},
+  {id:8,cat:'shorts',name:'Shorts Compression',badge:'TOP',price:149,
+    img:'https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700&q=80',
+    desc:'Compresión media que estabiliza cuádriceps e isquiotibiales. Cintura alta con banda antideslizante. UPF 50+.',
+    material:'78% Poliamida / 22% Elastano',fit:'Compresión media',cuello:'—',manga:'—',uso:'Triatlón · HIIT',lavado:'Hasta 30°C'},
+
+  /* PANTS */
+  {id:9,cat:'pants',name:'Pants Cargo Sport',badge:'',price:179,
+    img:'https://images.unsplash.com/photo-1594938298603-c8148c4b4f9a?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=700&q=80',
+    desc:'Múltiples bolsillos funcionales y cintura elástica. Corte recto adaptable al estilo urbano y deportivo.',
+    material:'65% Algodón / 35% Poliéster',fit:'Recto (Straight)',cuello:'—',manga:'Largo',uso:'Calle · Casual',lavado:'Hasta 40°C'},
+  {id:10,cat:'pants',name:'Pants Slim Taper',badge:'NUEVO',price:179,
+    img:'https://images.unsplash.com/photo-1605296867304-46d5465a13f1?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=700&q=80',
+    desc:'Corte Slim Taper con tecnología stretch 4 vías. Cintura alta con cordón y elástico. Tobillo con cremallera.',
+    material:'67% Poliéster / 29% Nylon / 4% Spandex',fit:'Slim Taper',cuello:'—',manga:'Largo',uso:'Gym · Funcional',lavado:'Hasta 40°C'},
+  {id:11,cat:'pants',name:'Pants Jogger Elite',badge:'HIT',price:179,
+    img:'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=700&q=80',
+    desc:'Puños en tobillo y cintura elástica con cordón. Bolsillos laterales y uno trasero con velcro.',
+    material:'60% Algodón / 40% Poliéster',fit:'Jogger cónico',cuello:'—',manga:'Largo',uso:'Calle · Gym ligero',lavado:'Hasta 40°C'},
+  {id:12,cat:'pants',name:'Licra Performance',badge:'NUEVO',price:159,
+    img:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80',
+    desc:'Cuerpo entero para máximo soporte. Tela opaca 4 vías con cintura alta sin costuras.',
+    material:'80% Nylon / 20% Lycra',fit:'Compresión alta',cuello:'—',manga:'Largo',uso:'Gym · Pilates',lavado:'Hasta 30°C'},
+
+  /* GYM & TOPS */
+  {id:13,cat:'gym',name:'Top Athletic X',badge:'TOP',price:119,
+    img:'https://images.unsplash.com/photo-1541103106924-1abf85d2a75f?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1470468969717-61d5d54fd036?w=700&q=80',
+    desc:'Soporte de baja a media intensidad. Tejido suave con cortes de ventilación en la espalda.',
+    material:'80% Nylon / 20% Elastano',fit:'Ajustado',cuello:'Escote en U',manga:'Sin manga',uso:'Yoga · Gym · Dance',lavado:'Hasta 30°C'},
+  {id:14,cat:'gym',name:'Bra Sport Elite',badge:'HIT',price:139,
+    img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80',
+    desc:'Alto soporte con copas desmontables. Tirantes ajustables y cierre posterior. Para alta intensidad.',
+    material:'78% Nylon / 22% Spandex',fit:'Soporte alto',cuello:'Tirantes',manga:'—',uso:'HIIT · Crossfit · Running',lavado:'Hasta 30°C'},
+  {id:15,cat:'gym',name:'Tank Top Pro',badge:'TOP',price:119,
+    img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=700&q=80',
+    desc:'Laterales abiertos tipo muscle shirt. Tela ligera con caída natural. Ideal para días de calor.',
+    material:'95% Poliéster / 5% Elastano',fit:'Holgado',cuello:'Redondo amplio',manga:'Sin manga',uso:'Gym · Calistenia',lavado:'Hasta 40°C'},
+  {id:16,cat:'gym',name:'Sport Bra Zen',badge:'NUEVO',price:129,
+    img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1470468969717-61d5d54fd036?w=700&q=80',
+    desc:'Soporte suave para actividades de baja intensidad. Diseño sin costuras con espalda abierta.',
+    material:'82% Nylon / 18% Spandex',fit:'Soporte bajo-medio',cuello:'Tirantes cruzados',manga:'—',uso:'Yoga · Pilates',lavado:'Hasta 30°C'},
+  {id:17,cat:'gym',name:'Calcetas Grip',badge:'',price:109,
+    img:'https://images.unsplash.com/photo-1586350977771-b3b0abd50c82?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1556906781-9a414e2a7735?w=700&q=80',
+    desc:'Zonas de agarre antideslizante en planta y talón. Acolchado en puntos de presión y tejido antibacterial.',
+    material:'70% Algodón / 25% Poliéster / 5% Elastano',fit:'Media caña',cuello:'—',manga:'—',uso:'Gym · Running',lavado:'Hasta 40°C'},
+
+  /* SUDADERAS */
+  {id:18,cat:'sudaderas',name:'Sudadera Tactical',badge:'OFERTA',price:189,
+    img:'https://images.unsplash.com/photo-1556821840-3a63f15732ce?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1603217192634-61068e4d4bf9?w=700&q=80',
+    desc:'Estilo urbano con capucha ajustable y bolsillo canguro. Perfecta para el día a día o entrenamientos ligeros.',
+    material:'60% Algodón / 40% Poliéster',fit:'Oversize',cuello:'Capucha',manga:'Larga',uso:'Calle · Lifestyle',lavado:'Hasta 30°C'},
+  {id:19,cat:'sudaderas',name:'Hoodie Stealth',badge:'OFERTA',price:189,
+    img:'https://images.unsplash.com/photo-1620799139507-2a76f79a2f4d?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1603217192634-61068e4d4bf9?w=700&q=80',
+    desc:'Corte moderno con interior polar suave. Capucha doble capa con cordones planos. Bolsillos con cierre.',
+    material:'55% Algodón / 45% Poliéster',fit:'Oversize',cuello:'Capucha',manga:'Larga',uso:'Calle · Gym',lavado:'Hasta 30°C'},
+  {id:20,cat:'sudaderas',name:'Chamarra Wind Pro',badge:'NUEVO',price:199,
+    img:'https://images.unsplash.com/photo-1544441893-675973e31985?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700&q=80',
+    desc:'Cortavientos ultraligera con capucha plegable. Resistente al agua y al viento.',
+    material:'100% Nylon ripstop',fit:'Regular',cuello:'Capucha plegable',manga:'Larga',uso:'Running · Outdoor',lavado:'Lavado a mano'},
+  {id:21,cat:'sudaderas',name:'Jacket Bomber Sport',badge:'NUEVO',price:199,
+    img:'https://images.unsplash.com/photo-1544441893-675973e31985?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700&q=80',
+    desc:'Bomber de estilo deportivo con interior de malla transpirable. Cierre central YKK.',
+    material:'100% Poliéster con revestimiento PU',fit:'Regular',cuello:'Cuello mao',manga:'Larga',uso:'Outdoor · Streetwear',lavado:'Lavado a mano'},
+
+  /* CONJUNTOS */
+  {id:22,cat:'conjuntos',name:'Conjunto Speed',badge:'SET',price:199,
+    img:'https://images.unsplash.com/photo-1526401485004-46910ecc8e51?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1483721310020-03333e577078?w=700&q=80',
+    desc:'Set playera + short coordinados. Tela técnica ultraligera con reflexivos para visibilidad nocturna.',
+    material:'94% Poliéster / 6% Elastano',fit:'Regular',cuello:'Redondo',manga:'Corta',uso:'Running · Maratón',lavado:'Hasta 40°C'},
+  {id:23,cat:'conjuntos',name:'Conjunto Trail X',badge:'SET',price:199,
+    img:'https://images.unsplash.com/photo-1533681904393-9ab6eee7e408?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=700&q=80',
+    desc:'Set playera larga + short para trail running. Gestión de humedad y calor. Bolsillos integrados en cintura.',
+    material:'88% Poliéster / 12% Spandex',fit:'Regular',cuello:'Redondo',manga:'Larga',uso:'Trail · Montaña',lavado:'Hasta 30°C'},
+  {id:24,cat:'conjuntos',name:'Set Mujer Fitness',badge:'SET',price:199,
+    img:'https://images.unsplash.com/photo-1518459031867-a89b944bffe4?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80',
+    desc:'Sport bra + leggings coordinados. Tela sculpt de doble capa que moldea y levanta. Sin costuras laterales.',
+    material:'77% Nylon / 23% Elastano',fit:'Compresión alta',cuello:'—',manga:'—',uso:'Gym · Pilates · Fotos',lavado:'Hasta 30°C'},
+  {id:25,cat:'conjuntos',name:'Leggings Power',badge:'HIT',price:159,
+    img:'https://images.unsplash.com/photo-1518459031867-a89b944bffe4?w=600&q=80',
+    model:'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=700&q=80',
+    desc:'Compresión alta con cintura sin costuras. Tejido opaco que no transparenta. Control de abdomen integrado.',
+    material:'75% Nylon / 25% Lycra',fit:'Compresión alta',cuello:'—',manga:'—',uso:'Yoga · Gym · Pilates',lavado:'Hasta 30°C'},
+];
+
+const SIZES=['XS','S','M','L','XL','XXL'];
+const MEDS={
+  XS:{pecho:'80cm',cintura:'66cm',cadera:'88cm',largo:'62cm'},
+  S:{pecho:'88cm',cintura:'72cm',cadera:'94cm',largo:'64cm'},
+  M:{pecho:'96cm',cintura:'80cm',cadera:'102cm',largo:'66cm'},
+  L:{pecho:'104cm',cintura:'88cm',cadera:'110cm',largo:'68cm'},
+  XL:{pecho:'112cm',cintura:'96cm',cadera:'118cm',largo:'70cm'},
+  XXL:{pecho:'120cm',cintura:'104cm',cadera:'126cm',largo:'72cm'},
+};
+
+let cart=[],curP=null,curSz='M',szSel=null;
+
+/* ── RENDER GRID ── */
+const CAT_GRID={playeras:'grid-playeras',shorts:'grid-shorts',pants:'grid-pants',gym:'grid-gym',sudaderas:'grid-sudaderas',conjuntos:'grid-conjuntos'};
+
+function renderGrids(){
+  Object.keys(CAT_GRID).forEach(cat=>{
+    const items=PRODUCTS.filter(p=>p.cat===cat);
+    document.getElementById(CAT_GRID[cat]).innerHTML=items.map(p=>`
+      <div class="card fade-in">
+        <div class="card-img" onclick="openDetail(${p.id})">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80'">
+          ${p.badge?`<div class="card-badge">${p.badge}</div>`:''}
+          <div class="card-overlay"></div>
+          <div class="card-hint"><i class="ti ti-zoom-in" style="font-size:10px;margin-right:4px"></i>Ver detalle</div>
+        </div>
+        <div class="card-body">
+          <div class="card-cat">${p.cat.toUpperCase()}</div>
+          <div class="card-name">${p.name}</div>
+          <div class="card-price"><sup>$</sup>${p.price} <span style="font-family:var(--body);font-size:11px;color:rgba(201,168,76,.5);letter-spacing:2px">MXN</span></div>
+          <div class="card-actions">
+            <button class="btn-sizes" onclick="openSz(${p.id})"><i class="ti ti-ruler" style="margin-right:5px"></i>Tallas</button>
+            <button class="btn-cart" onclick="quickAdd(${p.id},event)"><i class="ti ti-plus" style="margin-right:5px"></i>Carrito</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  });
+  observeFadeIns();
+}
+
+/* ── TICKER ── */
+function renderTicker(){
+  const t=PRODUCTS.map(p=>`
+    <span class="t-card">
+      <img class="t-img" src="${p.img}" alt="${p.name}" onerror="this.style.display='none'">
+      <span class="t-label"><span class="t-name">${p.name}</span><span class="t-price">$${p.price} MXN</span></span>
+    </span>`).join('');
+  document.getElementById('ticker').innerHTML=t+t;
+}
+
+/* ── FILTER CATS ── */
+function filterCat(cat,btn){
+  document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const secs=['playeras','shorts','pants','gym','sudaderas','conjuntos'];
+  const promos=['promo1','promo2','promo3','promo4'];
+  if(cat==='all'){
+    secs.forEach(s=>document.getElementById('sec-'+s).classList.remove('hidden'));
+    promos.forEach(p=>document.getElementById(p).style.display='');
+  } else {
+    secs.forEach(s=>{
+      const el=document.getElementById('sec-'+s);
+      s===cat?el.classList.remove('hidden'):el.classList.add('hidden');
+    });
+    promos.forEach(p=>document.getElementById(p).style.display='none');
+  }
+}
+
+/* ── DETAIL ── */
+function openDetail(id){
+  curP=PRODUCTS.find(p=>p.id===id);
+  curSz='M';
+  renderDetailCols();
+  document.getElementById('detailLayer').classList.add('open');
+  document.getElementById('detailLayer').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){document.getElementById('detailLayer').classList.remove('open');document.body.style.overflow='';}
+function renderDetailCols(){
+  const p=curP,m=MEDS[curSz];
+  document.getElementById('detailCols').innerHTML=`
+    <div class="detail-photo">
+      <img src="${p.model}" alt="${p.name} modelo" onerror="this.src='${p.img}'">
+      <div class="model-tag"><i class="ti ti-user" style="margin-right:5px;font-size:10px"></i>Modelo con prenda</div>
+    </div>
+    <div class="detail-info">
+      <div>
+        <div class="d-eyebrow">${p.cat.toUpperCase()}</div>
+        <div class="d-name">${p.name}</div>
+        <div class="d-price">$${p.price}<span style="font-size:16px;font-family:var(--body);color:rgba(201,168,76,.5);letter-spacing:3px;margin-left:8px">MXN</span></div>
+      </div>
+      <div class="divider-gold"></div>
+      <div class="d-desc">${p.desc}</div>
+      <div class="divider-gold"></div>
+      <div>
+        <div class="specs-label">Especificaciones técnicas</div>
+        <div class="specs-grid">
+          <div class="spec-tile"><div class="spec-k">Material</div><div class="spec-v" style="font-size:12px">${p.material}</div></div>
+          <div class="spec-tile"><div class="spec-k">Corte / Fit</div><div class="spec-v" style="font-size:12px">${p.fit}</div></div>
+          <div class="spec-tile"><div class="spec-k">Cuello</div><div class="spec-v" style="font-size:12px">${p.cuello}</div></div>
+          <div class="spec-tile"><div class="spec-k">Manga</div><div class="spec-v" style="font-size:12px">${p.manga}</div></div>
+          <div class="spec-tile"><div class="spec-k">Uso ideal</div><div class="spec-v" style="font-size:12px">${p.uso}</div></div>
+          <div class="spec-tile"><div class="spec-k">Lavado</div><div class="spec-v" style="font-size:12px">${p.lavado}</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="specs-label">Selecciona tu talla</div>
+        <div class="talla-row">${SIZES.map(s=>`<button class="talla-chip${s===curSz?' on':''}" onclick="chSz('${s}')">${s}</button>`).join('')}</div>
+        <div class="meds">
+          <div class="med-box"><div class="med-k">Pecho</div><div class="med-v">${m.pecho}</div></div>
+          <div class="med-box"><div class="med-k">Cintura</div><div class="med-v">${m.cintura}</div></div>
+          <div class="med-box"><div class="med-k">Cadera</div><div class="med-v">${m.cadera}</div></div>
+          <div class="med-box"><div class="med-k">Largo</div><div class="med-v">${m.largo}</div></div>
+        </div>
+      </div>
+      <button class="add-to-cart-big" onclick="addFromDetail()">
+        <i class="ti ti-shopping-bag"></i>Agregar — Talla ${curSz}
+      </button>
+    </div>`;
+}
+function chSz(s){curSz=s;renderDetailCols();}
+function addFromDetail(){addToCart(curP,curSz);closeDetail();}
+
+/* ── SZ QUICK ── */
+function openSz(id){
+  curP=PRODUCTS.find(p=>p.id===id);
+  szSel=null;
+  document.getElementById('szCat').textContent=curP.cat.toUpperCase();
+  document.getElementById('szName').textContent=curP.name;
+  document.getElementById('szPrice').textContent='$'+curP.price+' MXN';
+  document.getElementById('szRow').innerHTML=SIZES.map(s=>`<button class="sz-chip" onclick="pickSz('${s}',this)">${s}</button>`).join('');
+  showSzMeds('M');
+  document.getElementById('szLayer').classList.add('open');
+}
+function closeSz(){document.getElementById('szLayer').classList.remove('open');}
+function pickSz(s,el){szSel=s;document.querySelectorAll('.sz-chip').forEach(b=>b.classList.remove('on'));el.classList.add('on');showSzMeds(s);}
+function showSzMeds(s){
+  const m=MEDS[s];
+  document.getElementById('szMeds').innerHTML=`
+    <div class="sz-med"><div class="sz-mk">Pecho</div><div class="sz-mv">${m.pecho}</div></div>
+    <div class="sz-med"><div class="sz-mk">Cintura</div><div class="sz-mv">${m.cintura}</div></div>
+    <div class="sz-med"><div class="sz-mk">Cadera</div><div class="sz-mv">${m.cadera}</div></div>
+    <div class="sz-med"><div class="sz-mk">Largo</div><div class="sz-mv">${m.largo}</div></div>`;
+}
+function addFromSz(){if(!szSel){toast('⚠ Selecciona una talla');return;}addToCart(curP,szSel);closeSz();}
+
+/* ── CART ── */
+function quickAdd(id,e){e.stopPropagation();addToCart(PRODUCTS.find(p=>p.id===id),'M');}
+function addToCart(p,sz){cart.push({...p,sz});updateCart();toast('✓ '+p.name+' · Talla '+sz);}
+function removeItem(i){cart.splice(i,1);updateCart();}
+function updateCart(){
+  const n=cart.length,tot=cart.reduce((a,i)=>a+i.price,0);
+  document.getElementById('cartCount').textContent=n;
+  document.getElementById('cartTotal').textContent='$'+tot;
+  document.getElementById('payDisp').innerHTML='<span>Total a pagar</span>$'+tot;
+  const b=document.getElementById('cartBody');
+  if(!n){b.innerHTML='<div class="c-empty">Tu carrito está vacío</div>';return;}
+  b.innerHTML=cart.map((it,i)=>`
+    <div class="c-item">
+      <div class="c-info"><div class="c-name">${it.name}</div><div class="c-sub">Talla ${it.sz} · ${it.cat}</div></div>
+      <div class="c-right">
+        <div class="c-price">$${it.price}</div>
+        <button class="c-del" onclick="removeItem(${i})"><i class="ti ti-trash"></i></button>
+      </div>
+    </div>`).join('');
+}
+function openCart(){document.getElementById('cartDrawer').classList.add('open');}
+function closeCart(){document.getElementById('cartDrawer').classList.remove('open');}
+
+/* ── PAYMENT ── */
+function openPay(){if(!cart.length){toast('⚠ Agrega productos primero');return;}closeCart();document.getElementById('payForm').style.display='block';document.getElementById('successWrap').classList.remove('on');document.getElementById('payLayer').classList.add('open');}
+function closePay(){document.getElementById('payLayer').classList.remove('open');}
+function fmtCard(el){let v=el.value.replace(/\D/g,'').substring(0,16);el.value=v.replace(/(.{4})/g,'$1  ').trim();}
+function fmtExp(el){let v=el.value.replace(/\D/g,'').substring(0,4);if(v.length>=3)v=v.substring(0,2)+' / '+v.substring(2);el.value=v;}
+function confirmPay(){
+  const nm=document.getElementById('fName').value.trim();
+  const nu=document.getElementById('fNum').value.replace(/\s/g,'');
+  const ex=document.getElementById('fExp').value;
+  const cv=document.getElementById('fCvv').value;
+  if(!nm||nu.length<16||ex.length<3||cv.length<3){toast('⚠ Completa todos los campos');return;}
+  document.getElementById('payForm').style.display='none';
+  document.getElementById('successWrap').classList.add('on');
+  cart=[];updateCart();
+  setTimeout(closePay,3500);
+}
+
+/* ── TOAST ── */
+let tt;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3000);}
+
+/* ── FADE-IN OBSERVER ── */
+function observeFadeIns(){
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});},{threshold:.08});
+  document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+}
+
+renderGrids();
+renderTicker();
+observeFadeIns();
+</script>
+</body>
+</html>
